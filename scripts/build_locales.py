@@ -21,7 +21,7 @@ def translated_url(url):
   if prefix and (path==prefix or path.startswith(prefix+'/')):
    path=path[len(prefix):] or '/';break
  u=u._replace(path=path)
- hosts={'visaphoto1tap.com':{'/'},'us.visaphoto1tap.com':{'/','/guides/','/guides/us-visa-photo-requirements.html','/guides/ds-160-photo-upload-failed.html','/guides/us-visa-photo-privacy-and-pricing.html'}}
+ hosts={'visaphoto1tap.com':{'/','/videos/'},'us.visaphoto1tap.com':{'/','/guides/','/guides/us-visa-photo-requirements.html','/guides/ds-160-photo-upload-failed.html','/guides/us-visa-photo-privacy-and-pricing.html'}}
  # Root guides exist in English and Simplified Chinese only; Traditional Chinese readers get the Simplified version.
  if u.netloc=='visaphoto1tap.com' and u.path=='/guides/':return urlunsplit((u.scheme,u.netloc,'/zh-hans/guides/' if LANG['code'] in ('zh-Hans','zh-Hant') else '/guides/',u.query,u.fragment))
  if u.netloc=='us.visaphoto1tap.com' and u.path=='/support.html':return urlunsplit((u.scheme,u.netloc,u.path,u.query,LANG['code']))
@@ -106,7 +106,7 @@ def links(soup,f,lang):
    v=el.get(attr)
    if not v or v.startswith(('#','mailto:','data:','javascript:')):continue
    absolute=urljoin(ORIGIN+route(f),v)
-   if lang!='en' and not (el.name=='link' and el.get('rel')==['alternate']):absolute=translated_url(absolute)
+   if lang!='en' and not el.has_attr('data-film') and not (el.name=='link' and el.get('rel')==['alternate']):absolute=translated_url(absolute)
    u=urlsplit(absolute)
    if u.netloc==urlsplit(ORIGIN).netloc:el[attr]=urlunsplit(('','',u.path,u.query,u.fragment))
    else:el[attr]=absolute
@@ -141,6 +141,10 @@ for f in FILES:
   soup=BeautifulSoup((ROOT/override).read_text() if native else source,'html.parser');clean(soup);store_actions(soup,f)
   if f=='index.html':catalog_guide_links(soup,lang)
   if lang!='en' and not native:translate(soup)
+  if f=='videos/index.html':
+   poster=soup.select_one(f'a[data-film][hreflang="{lang}"][data-poster]')['data-poster']
+   soup.select_one('img[data-local-poster]')['src']=poster
+   soup.select_one('meta[property="og:image"]')['content']=poster
   soup.html['lang']=lang
   links(soup,f,lang);language_ui(soup,f,lang)
   for badge in soup.select('[data-play-campaign]'):

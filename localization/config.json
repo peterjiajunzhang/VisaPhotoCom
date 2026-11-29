@@ -1,9 +1,10 @@
 {
   "origin": "https://visaphoto1tap.com",
   "pages": [
-    "index.html"
+    "index.html",
+    "videos/index.html"
   ],
-  "modified": "2026-11-17",
+  "modified": "2026-11-29",
   "catalogGuideLinks": {
     "schengen": {
       "path": "/guides/schengen-visa-photo-requirements-by-country.html#compare",
@@ -23,7 +24,20 @@
     "1-Tap",
     "iPhone",
     "Android",
-    "iPhone · Android"
+    "iPhone · Android",
+    "English",
+    "简体中文",
+    "繁體中文",
+    "Español",
+    "Français",
+    "Deutsch",
+    "日本語",
+    "US Visa Photo",
+    "Schengen Visa Photo",
+    "Japan Visa Photo",
+    "China Visa Photo",
+    "India Visa Photo",
+    "Canada Visa Photo"
   ],
   "locales": [
     {
