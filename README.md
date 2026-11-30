@@ -2,6 +2,8 @@
 
 ## Video demonstrations · 2026-11-29
 
+All seven video directories include a localized link to the public [Visa Photo App playlist](https://www.youtube.com/playlist?list=PLX_vOkYHIINE). The ten Mandarin demos were individually playable without a signed-in YouTube session at the time the link was added.
+
 The Videos navigation link opens `/videos/` in English or its corresponding site-language directory. It groups 16 narrated demonstrations by destination app. The US product has seven audio languages. The Schengen collection includes a three-background comparison and individual French, German, Spanish and Italian workflows. Japan, China, India and Canada each have a Mandarin demonstration.
 
 `videos/index.html` holds the six groups and their exact product-site links. The shared locale builder generates the six translations and sitemap entries. Keep each `data-film` link pointed at that specific published video when editing titles because the site language and the video's language can differ. Posters are referenced on each product domain. The hub serves no duplicate video files. The [dated verification record](review/video-demos-2026-11-29/README.md) covers navigation, layout and release verification. The live [English index](https://visaphoto1tap.com/videos/) and [Simplified Chinese index](https://visaphoto1tap.com/zh-hans/videos/) were verified on 2026-11-29.
