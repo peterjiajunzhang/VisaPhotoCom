@@ -7,6 +7,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 CONFIG = json.loads((Path(__file__).resolve().with_name("store-attribution.json")).read_text())
 APP_BY_ID = {app_id: app for app, app_id in CONFIG["appleIds"].items()}
+APP_BY_PACKAGE = {package: app for app, package in CONFIG["playPackages"].items()}
 HOST_KEYS = {
     "visaphoto1tap.com": "root",
     "us.visaphoto1tap.com": "us",
@@ -62,9 +63,9 @@ def store_destination(href, canonical, locale):
         dest = dest._replace(path=f"{prefix}/app/apple-store/id{match[1]}")
         query.update(pt=CONFIG["appleProvider"], ct=campaign_for(canonical, locale, app), mt="8")
     elif dest.netloc == "play.google.com" and dest.path == "/store/apps/details":
-        if query.get("id") != CONFIG["playPackage"]:
+        if query.get("id") not in APP_BY_PACKAGE:
             raise ValueError(f"Unexpected Google Play listing on {canonical}: {href}")
-        app = "us"
+        app = APP_BY_PACKAGE[query["id"]]
         store = "google-play"
         referrer = dict(parse_qsl(query.get("referrer", "")))
         referrer.setdefault("utm_source", "root_website" if urlsplit(canonical).netloc == "visaphoto1tap.com" else "us_website")

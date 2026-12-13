@@ -26,6 +26,54 @@
       "source": "root_website",
       "campaign": "root_guides",
       "content": "guide"
+    },
+    "root-country-china-android": {
+      "package": "com.loop.chinavisaphoto",
+      "source": "root_website",
+      "campaign": "root_country",
+      "content": "china_card"
+    },
+    "root-country-schengen-android": {
+      "package": "com.loop.schengenvisaphoto",
+      "source": "root_website",
+      "campaign": "root_country",
+      "content": "schengen_card"
+    },
+    "root-country-india-android": {
+      "package": "com.loop.indiavisaphoto",
+      "source": "root_website",
+      "campaign": "root_country",
+      "content": "india_card"
+    },
+    "root-country-japan-android": {
+      "package": "com.loop.japanvisaphoto",
+      "source": "root_website",
+      "campaign": "root_country",
+      "content": "japan_card"
+    },
+    "root-country-canada-android": {
+      "package": "com.loop.canadavisaphoto",
+      "source": "root_website",
+      "campaign": "root_country",
+      "content": "canada_card"
+    },
+    "root-guides-china-android": {
+      "package": "com.loop.chinavisaphoto",
+      "source": "root_website",
+      "campaign": "root_guides",
+      "content": "guide"
+    },
+    "root-guides-india-android": {
+      "package": "com.loop.indiavisaphoto",
+      "source": "root_website",
+      "campaign": "root_guides",
+      "content": "guide"
+    },
+    "root-guides-schengen-android": {
+      "package": "com.loop.schengenvisaphoto",
+      "source": "root_website",
+      "campaign": "root_guides",
+      "content": "guide"
     }
   }
 }

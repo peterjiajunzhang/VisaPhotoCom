@@ -6,4 +6,5 @@ CONFIG = json.loads((Path(__file__).resolve().parents[1] / 'play-campaigns.json'
 def play_url(placement):
     p = CONFIG['placements'][placement]
     referrer = urlencode({'utm_source': p['source'], 'utm_medium': CONFIG['medium'], 'utm_campaign': p['campaign'], 'utm_content': p['content']})
-    return 'https://play.google.com/store/apps/details?' + urlencode({'id': CONFIG['package'], 'referrer': referrer})
+    # A placement may name its own app package; the top-level package is the default (US app).
+    return 'https://play.google.com/store/apps/details?' + urlencode({'id': p.get('package', CONFIG['package']), 'referrer': referrer})

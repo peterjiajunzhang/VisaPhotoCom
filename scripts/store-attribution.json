@@ -8,5 +8,12 @@
     "japan": "6787615980",
     "schengen": "6769272474"
   },
-  "playPackage": "com.loop.usvisaphoto"
+  "playPackages": {
+    "us": "com.loop.usvisaphoto",
+    "china": "com.loop.chinavisaphoto",
+    "canada": "com.loop.canadavisaphoto",
+    "india": "com.loop.indiavisaphoto",
+    "japan": "com.loop.japanvisaphoto",
+    "schengen": "com.loop.schengenvisaphoto"
+  }
 }

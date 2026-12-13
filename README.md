@@ -1,5 +1,11 @@
 # Visa Photo 1-Tap main website
 
+## 2026-12-13 Google Play for all six apps (local branch, not deployed)
+
+All six Android apps are live on Google Play. The China, Schengen, India, Japan and Canada homepage cards now carry the same official Google Play badge as the US card in all seven languages (`iPhone · Android`, `data-platform="iphone android"`), and the homepage ItemList lists both stores and `Android 8 or later` for every app. The Android FAQ answer now says all six apps are on both stores. The China, India and Schengen guides (English and Simplified Chinese) gained a Google Play badge next to their App Store badge, and their "iPhone only" wording became platform-neutral. The US card and US guide links are unchanged.
+
+Schema: a `play-campaigns.json` placement may now name its own `package`; the top-level `package` (US) remains the default, so the five shared definitions are unchanged. New root-only placements: `root-country-<app>-android` (content `<app>_card`) and `root-guides-<app>-android` for china/india/schengen (content `guide`). `scripts/store-attribution.json` maps each app to its Play package (`playPackages`), and `store_attribution.py` sets `utm_campaign` to the same `ct` token the neighbouring App Store link uses (for example `web-root-en-home-china`). `localization/config.json` `pageModified` sets the homepage sitemap date without touching the unchanged videos index. Rebuild with `scripts/build_locales.py` and `scripts/build_guides.py`, then run `scripts/check_growth.py .`.
+
 ## Video demonstrations · 2026-11-29
 
 All seven video directories include a localized link to the public [Visa Photo App playlist](https://www.youtube.com/playlist?list=PLX_vOkYHIINE). The ten Mandarin demos were individually playable without a signed-in YouTube session at the time the link was added.

@@ -19,16 +19,21 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://visaphoto1tap.com'
 MODIFIED = '2026-11-14'
 PAGE_MODIFIED = {
-    'guides/china-visa-photo-upload-failed.html': '2026-11-17',
-    'guides/india-e-visa-photo-requirements.html': '2026-11-17',
-    'guides/schengen-visa-photo-requirements-by-country.html': '2026-11-17',
+    'guides/china-visa-photo-upload-failed.html': '2026-12-13',
+    'guides/india-e-visa-photo-requirements.html': '2026-12-13',
+    'guides/schengen-visa-photo-requirements-by-country.html': '2026-12-13',
 }
 LOCALES = [('en', ''), ('zh-Hans', '/zh-hans')]
 TOPICS = ['guides/index.html', 'guides/china-visa-photo-upload-failed.html',
           'guides/ds-160-photo-upload-error.html', 'guides/us-visa-photo-at-home-with-phone.html',
           'guides/india-e-visa-photo-requirements.html', 'guides/schengen-visa-photo-requirements-by-country.html',
           'guides/dv-lottery-photo-requirements.html']
-PLAY_TOPICS = {'guides/ds-160-photo-upload-error.html', 'guides/us-visa-photo-at-home-with-phone.html', 'guides/dv-lottery-photo-requirements.html'}
+PLAY_TOPICS = {'guides/ds-160-photo-upload-error.html': 'root-guides-android',
+               'guides/us-visa-photo-at-home-with-phone.html': 'root-guides-android',
+               'guides/dv-lottery-photo-requirements.html': 'root-guides-android',
+               'guides/china-visa-photo-upload-failed.html': 'root-guides-china-android',
+               'guides/india-e-visa-photo-requirements.html': 'root-guides-india-android',
+               'guides/schengen-visa-photo-requirements-by-country.html': 'root-guides-schengen-android'}
 PUBLISHER = {'@type': 'Organization', 'name': 'Visa Photo 1-Tap', 'url': ORIGIN + '/'}
 norm = lambda t: re.sub(r'\s+', ' ', t).strip()
 
@@ -136,7 +141,7 @@ def main():
             html = path.read_text()
             if f in PLAY_TOPICS:
                 pattern = r'(<a\b[^>]*class="store play"[^>]*href=")[^"]*(")'
-                html, count = re.subn(pattern, lambda m: m.group(1) + html_lib.escape(play_url('root-guides-android'), quote=True) + m.group(2), html)
+                html, count = re.subn(pattern, lambda m: m.group(1) + html_lib.escape(play_url(PLAY_TOPICS[f]), quote=True) + m.group(2), html)
                 assert count == 1, (path, 'expected one Play badge')
             soup = BeautifulSoup(html, 'html.parser')
             data = json.dumps(schema(soup, f, prefix, lang), ensure_ascii=False, separators=(', ', ': '))
