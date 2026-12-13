@@ -118,7 +118,7 @@ Website attribution uses one campaign for each canonical page and destination ap
 
 Direct store links still work if the counter cannot load. A real store link click sends the canonical page path and store/app target to a first-party counter. It uses no cookies or user/device identifiers, sends no photos, and stores aggregate counts. Automated checks use a separate QA flag. The counter records supported browser activations of direct store links. Store reports provide downloads when their reporting thresholds are met. Choosing a country site attributes the eventual download to the page that links directly to the store. [Website analytics disclosure](https://us.visaphoto1tap.com/privacy.html#website-analytics)
 
-The QR codes open the same page-attributed App Store URLs as the matching badges. Viewing or loading a QR code does not create a click. A download after scanning can use its campaign if the store reports it.
+The desktop QR codes on the English and Simplified Chinese China upload guides open `https://china.visaphoto1tap.com/get/?p=root-en` and `?p=root-zhs`. That page sends iPhone and iPad visitors to the App Store and Android visitors to Google Play with the same page campaign as the badges (Google Play `utm_medium=qr`). WeChat, QQ and Weibo in-app browsers, desktop browsers and unknown devices see both store badges instead. Viewing or loading a QR code does not create a click. A download after scanning can use its campaign if the store reports it.
 
 ## U.S. and China photo sizes and local-language country guides
 
